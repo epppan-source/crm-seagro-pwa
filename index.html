@@ -20,7 +20,7 @@
       overflow: hidden;
     }
 
-    /* ── Splash screen ─────────────────────────────────────── */
+    /* ââ Splash screen âââââââââââââââââââââââââââââââââââââââ */
     #splash {
       position: fixed; inset: 0;
       display: flex; flex-direction: column;
@@ -62,7 +62,7 @@
     }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    /* ── Iframe container ──────────────────────────────────── */
+    /* ââ Iframe container ââââââââââââââââââââââââââââââââââââ */
     /* overflow:hidden + height maior que 100vh esconde o banner do GAS */
     #frame-wrapper {
       position: fixed; inset: 0;
@@ -70,8 +70,8 @@
     }
     #app-frame {
       width: 100%;
-      /* +60px clipa o banner de aviso do Google Apps Script */
-      height: calc(100% + 60px);
+      /* height: 100% mantém o iframe exatamente no viewport — footer do drawer fica visível */
+      height: 100%;
       border: none;
       display: block;
     }
@@ -83,7 +83,7 @@
   <div id="splash">
     <div id="splash-icon">S</div>
     <h1>CRM SEAGRO</h1>
-    <p>Soluções Ambientais</p>
+    <p>SoluÃ§Ãµes Ambientais</p>
     <div class="spinner"></div>
   </div>
 
@@ -102,7 +102,7 @@
       navigator.serviceWorker.register('./sw.js').catch(function() {});
     }
 
-    /* Remove splash após o iframe carregar (ou timeout de 8s) */
+    /* Remove splash apÃ³s o iframe carregar (ou timeout de 8s) */
     var splash  = document.getElementById('splash');
     var frame   = document.getElementById('app-frame');
     var removed = false;
